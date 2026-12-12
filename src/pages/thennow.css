@@ -1,0 +1,22 @@
+.tn { display: grid; grid-template-columns: 1fr 1fr; }
+.tn > * { color: var(--ink); background-color: var(--bg); font-family: var(--body); min-width: 0; }
+.tn-head { position: sticky; top: 0; z-index: 3; height: clamp(17rem, 40vh, 24rem); overflow: hidden; display: grid; align-items: end; }
+.tn-scene, .tn-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tn-scene { animation: fade-scene 0.7s; }
+@keyframes fade-scene { from { opacity: 0; } }
+.tn-head[data-world='past'] .tn-scene img { filter: sepia(0.35) contrast(1.05); }
+.tn-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 5%, var(--bg) 96%); }
+.tn-year { position: relative; padding: 0 var(--gutter) 1rem; }
+.tn-year .title { margin: 0; font-size: clamp(1.9rem, 5.6vw, 6rem); line-height: 1; white-space: nowrap; }
+.tn-cell { padding: 1.9rem var(--gutter); border-top: 1px solid var(--line); display: grid; align-content: start; gap: 0.35rem; }
+.tn-cell p { margin: 0; }
+.tn-cell .ui { color: var(--muted); font-size: 0.95rem; }
+.tn-cell .head { font-size: clamp(1.5rem, 3.5vw, 3.4rem); line-height: 1.08; }
+.tn-cell .sub { font-size: clamp(1.05rem, 1.9vw, 1.7rem); line-height: 1.25; max-width: 30rem; }
+.tn-kids > div { display: grid; grid-template-columns: repeat(20, 1fr); gap: clamp(2px, 0.5vw, 7px); max-width: 34rem; margin: 0.8rem 0; }
+.tn-kids i { aspect-ratio: 1; border-radius: 50%; background: var(--ink); opacity: 0.2; transition: background 0.3s, opacity 0.3s; }
+.tn-kids i[data-dead='true'] { background: var(--hot); opacity: 1; }
+.tn-kids i[data-guess='true'][data-dead='true'] { opacity: 0.45; }
+.tn-end { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.5rem clamp(2rem, 6vw, 7rem); margin-top: 7rem; }
+.tn-end > div { max-width: 42rem; }
+@media (max-width: 800px) { .tn-end { grid-template-columns: 1fr; } .tn-head { height: 13.5rem; } .tn-cell { padding-inline: 1rem; } .tn-year { padding-inline: 1rem; } .tn-kids > div { grid-template-columns: repeat(10, 1fr); } }

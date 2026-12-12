@@ -1,0 +1,34 @@
+.sim { display: grid; grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr); gap: 3rem clamp(2rem, 5vw, 5.5rem); margin-top: 1.5rem; align-items: start; }
+.sim-dials { display: grid; gap: 1.5rem; position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; padding: 4px 14px 1rem 4px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.sim-presets button { display: grid; width: 100%; text-align: left; background: none; border: 0; border-left: 0; border-top: 1px solid var(--line); padding: 0.6rem 0; font: inherit; font-size: 0.98rem; line-height: 1.35; color: var(--ink); transition: color 0.2s; }
+.sim-presets strong { font-weight: 600; }
+.sim-presets button:hover strong, .sim-presets button[aria-pressed='true'] strong { color: var(--accent); }
+.sim-presets button span { font-size: 0.9rem; }
+.dial label { font-weight: 600; }
+.dial .muted { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.84rem; }
+.dial .muted span:last-child { text-align: right; }
+
+.sim-out { display: grid; gap: 1.8rem; min-width: 0; }
+.sim-verdict { margin: 0; font-size: clamp(1.5rem, 2.7vw, 2.6rem) !important; }
+.dots { display: grid; grid-template-columns: repeat(40, 1fr); }
+.dots button { aspect-ratio: 1; padding: 0; border: 0; background: none; display: grid; place-items: center; min-width: 0; }
+.dots button::after, .dots-key i { content: ''; width: 58%; aspect-ratio: 1; border-radius: 50%; transition: scale 0.2s, background 0.4s; }
+.dots-key i { display: inline-block; width: 11px; margin-right: 0.5rem; }
+:is(.dots button[data-s='held'])::after, .dots-key [data-s='held'] { background: var(--accent); }
+:is(.dots button[data-s='hot'])::after, .dots-key [data-s='hot'] { background: #f0a04b; }
+:is(.dots button[data-s='lost'])::after, .dots-key [data-s='lost'] { background: none; border: 1.5px solid var(--hot); }
+.dots button:hover::after { scale: 1.45; }
+.dots button[aria-pressed='true']::after { scale: 1.5; outline: 2px solid var(--ink); outline-offset: 2px; }
+.dots-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+@media (max-width: 700px) { .dots { grid-template-columns: repeat(20, 1fr); } }
+
+.dispatch { background: var(--raise); padding: clamp(1.3rem, 2.6vw, 2.4rem); }
+.dispatch p { margin: 1rem 0 0; max-width: 46rem; }
+.sim-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 2rem; }
+.sim-charts figcaption { margin-bottom: 0.4rem; font-size: 1.1rem !important; }
+@media (max-width: 1000px) { .sim { grid-template-columns: minmax(0, 1fr); } .sim-dials { position: static; max-height: none; padding: 0; } }
+@media (max-width: 700px) { .sim-charts { grid-template-columns: minmax(0, 1fr); } }
+
+.sim-method { margin-top: 8rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem clamp(2rem, 6vw, 7rem); }
+.sim-method > div { display: grid; gap: 1.3rem; max-width: 46rem; }
+@media (max-width: 900px) { .sim-method { grid-template-columns: minmax(0, 1fr); } }

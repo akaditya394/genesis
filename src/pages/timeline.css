@@ -1,0 +1,18 @@
+.tl-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.tl { position: relative; margin-top: 1.4rem; border-block: 1px solid var(--line); overflow: hidden; background: #08080d; }
+.tl > svg { display: block; cursor: grab; touch-action: pan-y; user-select: none; }
+.tl > svg:active { cursor: grabbing; }
+.tl > svg:focus-visible { outline-offset: -3px; }
+.ev-mark { cursor: pointer; }
+.ev-mark text { font-family: var(--garamond); font-size: 17px; fill: var(--ink); paint-order: stroke; stroke: #08080d; stroke-width: 4px; stroke-linejoin: round; }
+.ev-mark:hover text { fill: var(--accent); }
+.ev-mark[data-on='true'] text { fill: var(--accent); font-weight: 600; }
+.ev-mark[data-on='true'] > svg { transform: scale(1.35); transform-box: fill-box; transform-origin: center; }
+.lane-names li { position: absolute; left: 0; }
+.lane-names button, .lane-names span { display: block; background: #08080dd9; border: 0; color: var(--muted); font: inherit; font-size: 0.82rem; line-height: 1; padding: 0.3rem 0.6rem; }
+.lane-names button:hover { color: var(--ink); }
+.lane-names button[aria-pressed='false'] { text-decoration: line-through; }
+.tl-truth { margin-top: 3.5rem; max-width: 70rem; font-size: clamp(1.7rem, 3.4vw, 3.2rem); line-height: 1.15; }
+.tl-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 6vw, 7rem); margin-top: 3.5rem; min-height: 15rem; align-items: start; }
+.tl-detail > div:last-child { padding-top: 1.6rem; max-width: 38rem; }
+@media (max-width: 800px) { .tl-detail { grid-template-columns: 1fr; min-height: 24rem; } .tl-detail > div:last-child { padding: 0; } }
